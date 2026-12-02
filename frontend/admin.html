@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spirice Hub — Business Management &amp; Production Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <!-- Login View -->
+  <div id="adminLoginView" style="min-height:100vh; display:grid; place-items:center; padding:1.5rem;">
+    <div class="card" style="width:min(430px, 100%); padding:2rem;">
+      <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.25rem;">
+        <div class="brand-mark">S</div>
+        <div>
+          <h2 style="color:var(--primary); font-size:1.35rem;">Spirice Admin Hub</h2>
+          <p style="font-size:0.82rem; color:var(--text-muted);">Business Management &amp; Production Planning</p>
+        </div>
+      </div>
+
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email Admin</label>
+          <input class="input" type="email" id="loginEmail" required value="admin@spirice.id" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Kata Sandi</label>
+          <input class="input" type="password" id="loginPassword" required value="spirice2026" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">Masuk ke Dashboard</button>
+      </form>
+
+      <div style="margin-top:1rem; padding:0.75rem; background:var(--primary-soft); border-radius:var(--radius-sm); font-size:0.8rem; color:var(--primary);">
+        <strong>Akun Demo Evaluasi:</strong><br />
+        Email: <code>admin@spirice.id</code> &bull; Sandi: <code>spirice2026</code>
+      </div>
+
+      <div style="margin-top:1rem; text-align:center;">
+        <a href="/" style="font-size:0.86rem; color:var(--primary); font-weight:700;">&larr; Kembali ke Customer Storefront</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated Dashboard -->
+  <div id="adminAppView" class="admin-shell" style="display:none;">
+    <aside class="admin-sidebar">
+      <div style="padding:0.4rem 0.6rem 1rem; border-bottom:1px solid rgba(255,255,255,0.16); margin-bottom:0.5rem;">
+        <strong style="font-size:1.05rem;">SPIRICE HUB</strong>
+        <div id="adminUserLabel" style="font-size:0.78rem; opacity:0.82; margin-top:0.2rem;">Admin</div>
+      </div>
+      <button class="admin-nav-btn active" data-tab="overview" type="button">Overview &amp; Reports</button>
+      <button class="admin-nav-btn" data-tab="production" type="button">Production Planning</button>
+      <button class="admin-nav-btn" data-tab="inventory" type="button">Inventory &amp; FEFO</button>
+      <button class="admin-nav-btn" data-tab="orders" type="button">B2C Orders</button>
+      <button class="admin-nav-btn" data-tab="b2b" type="button">B2B Requests</button>
+      <button class="admin-nav-btn" data-tab="products" type="button">Products</button>
+      <button class="admin-nav-btn" data-tab="messages" type="button">Customer Messages</button>
+      <div style="margin-top:auto; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.16); display:grid; gap:0.5rem;">
+        <a href="/" class="admin-nav-btn" style="text-align:center; background:rgba(255,255,255,0.1);">&larr; Storefront</a>
+        <button id="adminLogoutBtn" class="admin-nav-btn" style="text-align:center;" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.4rem;">
+        <div>
+          <h1 id="adminPageTitle" style="color:var(--primary); font-size:1.7rem;">Overview &amp; Sales Reports</h1>
+          <p style="font-size:0.86rem; color:var(--text-muted);">Data real-time terhubung ke database transaksi, FEFO batch, dan perencanaan produksi.</p>
+        </div>
+        <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="refreshAdminBtn" type="button">Refresh Data</button>
+          <button class="btn btn-accent btn-sm" id="exportCsvBtn" type="button">Unduh Laporan CSV</button>
+        </div>
+      </div>
+
+      <!-- TAB: Overview -->
+      <section id="tab-overview" class="admin-tab"></section>
+
+      <!-- TAB: Production Planning -->
+      <section id="tab-production" class="admin-tab" style="display:none;"></section>
+
+      <!-- TAB: Inventory & FEFO -->
+      <section id="tab-inventory" class="admin-tab" style="display:none;"></section>
+
+      <!-- TAB: Orders -->
+      <section id="tab-orders" class="admin-tab" style="display:none;"></section>
+
+      <!-- TAB: B2B -->
+      <section id="tab-b2b" class="admin-tab" style="display:none;"></section>
+
+      <!-- TAB: Products -->
+      <section id="tab-products" class="admin-tab" style="display:none;"></section>
+
+      <!-- TAB: Messages -->
+      <section id="tab-messages" class="admin-tab" style="display:none;"></section>
+    </main>
+  </div>
+
+  <!-- Admin Reusable Modal -->
+  <div class="backdrop" id="adminModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h3 id="adminModalTitle" style="color:var(--primary);">Form</h3>
+        <button class="btn btn-ghost btn-sm" id="closeAdminModal" type="button">Tutup &times;</button>
+      </div>
+      <div id="adminModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>

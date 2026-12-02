@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: spirice-hub
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python run.py
