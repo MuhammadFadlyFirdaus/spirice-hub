@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spirice Hub — Smart Nutrition. Sustainable Distribution.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <div class="brand-mark">S</div>
+        <div class="brand-text">
+          <span class="brand-title">SPIRICE HUB</span>
+          <span class="brand-sub">Smart Nutrition &bull; Sustainable Distribution</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Beranda</a>
+        <a href="#about">Tentang Kami</a>
+        <a href="#catalog">Produk</a>
+        <a href="#b2b">B2B &amp; Grosir</a>
+        <a href="#tracking">Lacak Pesanan</a>
+        <a href="#contact">Kontak &amp; FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" id="openCartBtn" type="button">
+          Keranjang <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+        <a href="./admin.html" class="btn btn-primary btn-sm">Admin Hub</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">Integrated Digital Food Commerce &amp; Management Platform</span>
+          <h1>Nutrisi Praktis Berbasis Spirulina, Terhubung dari Produksi ke Meja Anda.</h1>
+          <p class="hero-lead">
+            Spirice Hub menyatukan katalog nutrisi tervalidasi, pemesanan B2C &amp; grosir B2B,
+            pengelolaan stok berbasis FEFO (First-Expired, First-Out), dan perencanaan produksi
+            berbasis permintaan aktual untuk menekan potensi <em>food waste</em>.
+          </p>
+          <div class="hero-ctas">
+            <a href="#catalog" class="btn btn-primary">Belanja Produk Spirice</a>
+            <a href="#b2b" class="btn btn-accent">Ajukan Pesanan Grosir B2B</a>
+            <a href="#tracking" class="btn btn-outline">Lacak Status Pesanan</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <div class="metric-value" id="heroProductCount">6</div>
+              <div class="metric-label">Varian &amp; Paket Tervalidasi</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value" id="heroStockCount">-</div>
+              <div class="metric-label">Stok Layak Jual (FEFO)</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">3 Menit</div>
+              <div class="metric-label">Siap Seduh Tanpa Pengawet</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-visual-inner">
+            <div class="hero-visual-card">
+              <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.85;">Customer Experience</div>
+              <strong style="font-size:1.05rem;">B2C &amp; B2B Terintegrasi</strong>
+              <p style="font-size:0.86rem; opacity:0.9; margin-top:0.25rem;">
+                Informasi gizi transparan, stok real-time per batch, serta penawaran grosir untuk organisasi mahasiswa, acara, dan koperasi.
+              </p>
+            </div>
+            <div class="hero-visual-card">
+              <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.85;">FEFO Distribution</div>
+              <strong style="font-size:1.05rem;">Otomatis Batch Kedaluwarsa Terdekat</strong>
+              <p style="font-size:0.86rem; opacity:0.9; margin-top:0.25rem;">
+                Setiap checkout B2C dan pemenuhan B2B otomatis mengalokasikan batch non-kedaluwarsa dengan tanggal kedaluwarsa terdekat terlebih dahulu.
+              </p>
+            </div>
+            <div class="hero-visual-card">
+              <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.85;">Zero-Waste Production</div>
+              <strong style="font-size:1.05rem;">Produksi Berbasis Permintaan Nyata</strong>
+              <p style="font-size:0.86rem; opacity:0.9; margin-top:0.25rem;">
+                Rumus transparan: <code>Produksi = Pesanan + Target Buffer - Stok Efektif</code>, mencegah kelebihan stok dan pemborosan pangan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalog -->
+    <section id="catalog" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Katalog Produk Spirice</h2>
+            <p class="section-desc">
+              Pilih varian nutrisi praktis sesuai kebutuhan harian Anda. Klik <strong>Detail Gizi</strong> untuk melihat komposisi, informasi nilai gizi tervalidasi, cara penyajian, dan penyimpanan.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="category-pills" id="categoryPills">
+            <button class="cat-pill active" data-category="Semua" type="button">Semua</button>
+            <button class="cat-pill" data-category="Single Pack" type="button">Single Pack</button>
+            <button class="cat-pill" data-category="Bundling" type="button">Bundling</button>
+            <button class="cat-pill" data-category="Pantry Pack" type="button">Pantry Pack</button>
+          </div>
+          <input type="search" id="searchInput" class="search-input" placeholder="Cari produk atau SKU..." />
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <div class="card">Memuat katalog produk...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us & BMC Proof -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Tentang Spirice &amp; Ekosistem Bisnis</h2>
+            <p class="section-desc">
+              Dibangun untuk menghubungkan mahasiswa, pekerja muda, komunitas, dan dapur produksi Spirice secara terukur dan bertanggung jawab.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-3">
+          <div class="card">
+            <span class="pill">Brand Story</span>
+            <h3 style="margin-bottom:0.5rem;">Solusi Makan Cepat yang Tetap Bernutrisi</h3>
+            <p style="font-size:0.9rem; color:var(--text-muted);">
+              Berawal dari kebutuhan mahasiswa dan penghuni kos akan makanan siap seduh yang kaya protein, serat, dan mikronutrien, Spirice memfortifikasi beras lokal dengan mikroalga <em>Spirulina platensis</em>.
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill">Visi &amp; Misi</span>
+            <h3 style="margin-bottom:0.5rem;">Smart Nutrition untuk Mobilitas Tinggi</h3>
+            <p style="font-size:0.9rem; color:var(--text-muted);">
+              Memperluas akses pangan bergizi terjangkau sekaligus menyederhanakan pengadaan konsumsi massal bagi organisasi kampus, koperasi, dan penyelenggara acara.
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill">Sustainability</span>
+            <h3 style="margin-bottom:0.5rem;">Distribusi FEFO &amp; Anti Food Waste</h3>
+            <p style="font-size:0.9rem; color:var(--text-muted);">
+              Setiap pesanan langsung terhubung ke inventaris batch dan rekomendasi produksi berbasis data aktual, menghindari overproduksi maupun stok kedaluwarsa terbuang.
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top:2.2rem;">
+          <h3 style="color:var(--primary); font-size:1.3rem;">Keterkaitan Fitur Platform dengan Business Model Canvas (BMC)</h3>
+          <div class="bmc-grid">
+            <div class="bmc-item">
+              <strong>Value Propositions</strong>
+              <span>Produk praktis bernutrisi, informasi gizi tervalidasi, dan efisiensi produksi minim limbah.</span>
+            </div>
+            <div class="bmc-item">
+              <strong>Customer Segments</strong>
+              <span>Segmen B2C (mahasiswa, anak kos, pekerja muda) &amp; B2B (organisasi, event, koperasi).</span>
+            </div>
+            <div class="bmc-item">
+              <strong>Channels</strong>
+              <span>Spirice Hub sebagai kanal digital resmi pemesanan langsung, pelacakan, dan konsultasi grosir.</span>
+            </div>
+            <div class="bmc-item">
+              <strong>Customer Relationships</strong>
+              <span>Lacak pesanan real-time, transparansi batch FEFO, FAQ interaktif, dan layanan pelanggan.</span>
+            </div>
+            <div class="bmc-item">
+              <strong>Revenue Streams</strong>
+              <span>Penjualan satuan (Single Pack), paket hemat (Bundling), dan pesanan grosir institusi B2B.</span>
+            </div>
+            <div class="bmc-item">
+              <strong>Key Activities</strong>
+              <span>Pengelolaan pesanan terpadu, rotasi stok FEFO, dan perencanaan produksi berbasis permintaan.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B2B & Partnership -->
+    <section id="b2b" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>B2B &amp; Kemitraan Grosir</h2>
+            <p class="section-desc">
+              Untuk organisasi mahasiswa, panitia seminar/event, komunitas, koperasi kampus, dan mitra usaha. Minimal pengajuan 10 kemasan per item untuk harga khusus institusi.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-2">
+          <div class="card">
+            <h3 style="margin-bottom:0.9rem; color:var(--primary);">Formulir Pengajuan Pesanan Grosir</h3>
+            <form id="b2bForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="b2bOrgName">Nama Organisasi / Institusi</label>
+                  <input class="input" id="b2bOrgName" required placeholder="Contoh: BEM Fakultas Ekonomi" />
+                </div>
+                <div class="form-group">
+                  <label for="b2bOrgType">Jenis Institusi</label>
+                  <select class="select" id="b2bOrgType" required>
+                    <option value="Organisasi Mahasiswa">Organisasi Mahasiswa</option>
+                    <option value="Penyelenggara Acara">Penyelenggara Acara</option>
+                    <option value="Komunitas">Komunitas</option>
+                    <option value="Koperasi">Koperasi</option>
+                    <option value="Mitra Usaha">Mitra Usaha</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="b2bPicName">Nama Penanggung Jawab (PIC)</label>
+                  <input class="input" id="b2bPicName" required placeholder="Nama lengkap PIC" />
+                </div>
+                <div class="form-group">
+                  <label for="b2bPicPhone">WhatsApp / Telepon PIC</label>
+                  <input class="input" id="b2bPicPhone" required placeholder="0812..." />
+                </div>
+                <div class="form-group">
+                  <label for="b2bPicEmail">Email PIC</label>
+                  <input class="input" type="email" id="b2bPicEmail" required placeholder="pic@organisasi.org" />
+                </div>
+                <div class="form-group">
+                  <label for="b2bNeededDate">Tanggal Kebutuhan Produk</label>
+                  <input class="input" type="date" id="b2bNeededDate" required />
+                </div>
+                <div class="form-group full">
+                  <label for="b2bLocation">Lokasi Pengiriman</label>
+                  <input class="input" id="b2bLocation" required placeholder="Alamat lengkap gedung / sekretariat / toko" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Daftar Produk &amp; Jumlah (Min. 10 pcs per baris)</label>
+                <div id="b2bItemsContainer"></div>
+                <button type="button" class="btn btn-outline btn-sm" id="addB2BItemBtn" style="align-self:flex-start;">
+                  + Tambah Produk Lain
+                </button>
+              </div>
+
+              <div class="form-group">
+                <label for="b2bNotes">Catatan Tambahan</label>
+                <textarea class="textarea" id="b2bNotes" rows="2" placeholder="Kebutuhan faktur, jam pengiriman, atau permintaan khusus..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-accent" style="width:100%;">Kirim Pengajuan Grosir B2B</button>
+            </form>
+            <div id="b2bSubmitResult" style="margin-top:1rem;"></div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:1.2rem;">
+            <div class="card">
+              <h3 style="margin-bottom:0.75rem; color:var(--primary);">Keuntungan Mitra B2B Spirice</h3>
+              <ul style="padding-left:1.1rem; margin:0; color:var(--text-muted); font-size:0.92rem; display:grid; gap:0.45rem;">
+                <li><strong>Diskon Bertingkat:</strong> Hemat 10%-18% untuk pesanan di atas 50 hingga 200+ porsi.</li>
+                <li><strong>Jadwal Produksi Terjamin:</strong> Pesanan B2B disetujui langsung masuk ke jadwal perencanaan produksi agar stok segar tepat waktu.</li>
+                <li><strong>Penawaran Resmi Transparan:</strong> Admin meninjau kebutuhan Anda dan mengirimkan rincian harga penawaran langsung di sistem.</li>
+              </ul>
+            </div>
+
+            <div class="track-box">
+              <h3 style="margin-bottom:0.65rem; color:var(--primary);">Cek Status Pengajuan B2B</h3>
+              <form id="b2bTrackForm" style="display:flex; gap:0.5rem;">
+                <input class="input" id="b2bTrackCode" placeholder="Masukkan kode B2B (mis. B2B-20261201-201)" required />
+                <button class="btn btn-primary" type="submit">Cek</button>
+              </form>
+              <div class="sample-chips">
+                <span style="font-size:0.78rem; color:var(--text-muted);">Contoh:</span>
+                <button type="button" class="chip-btn" data-b2b-sample="B2B-20261201-201">B2B-20261201-201 (Disetujui)</button>
+                <button type="button" class="chip-btn" data-b2b-sample="B2B-20261202-202">B2B-20261202-202 (Diajukan)</button>
+              </div>
+              <div id="b2bTrackResult" style="margin-top:1rem;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order Tracking -->
+    <section id="tracking" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Lacak Pesanan B2C</h2>
+            <p class="section-desc">
+              Pantau status pemrosesan pesanan, detail pengiriman, serta jejak batch FEFO yang dialokasikan untuk pesanan Anda.
+            </p>
+          </div>
+        </div>
+
+        <div class="track-box">
+          <form id="orderTrackForm" style="display:flex; flex-wrap:wrap; gap:0.7rem;">
+            <input class="input" id="orderTrackCode" style="flex:1; min-width:240px;" placeholder="Masukkan kode pesanan (mis. SPR-20261202-1002)" required />
+            <button class="btn btn-primary" type="submit">Lacak Pesanan</button>
+          </form>
+          <div class="sample-chips">
+            <span style="font-size:0.8rem; color:var(--text-muted);">Coba kode demo:</span>
+            <button type="button" class="chip-btn" data-order-sample="SPR-20261202-1002">SPR-20261202-1002 (Diproses)</button>
+            <button type="button" class="chip-btn" data-order-sample="SPR-20261128-1001">SPR-20261128-1001 (Selesai)</button>
+          </div>
+          <div id="orderTrackResult" style="margin-top:1.25rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & FAQ -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Kontak &amp; Pertanyaan Umum (FAQ)</h2>
+            <p class="section-desc">Ada pertanyaan soal nutrisi, pengiriman kampus, atau kerja sama? Hubungi tim Spirice langsung.</p>
+          </div>
+        </div>
+
+        <div class="cards-2">
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Apa keunggulan Spirice dibanding nasi/bubur instan biasa?</summary>
+              <p>Spirice difortifikasi mikroalga <em>Spirulina platensis</em> alami yang kaya protein, zat besi, dan antioksidan tanpa pengawet sintetis, dengan takaran gizi transparan pada setiap kemasan.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Bagaimana cara menyeduh Spirice saat di kos atau kantor?</summary>
+              <p>Cukup tuang air panas mendidih (200-220 ml), tutup rapat 3-4 menit, lalu aduk merata. Tidak perlu kompor atau microwave.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Apa yang dimaksud sistem FEFO di Spirice Hub?</summary>
+              <p>FEFO (First-Expired, First-Out) memastikan produk dengan masa kedaluwarsa terdekat namun tetap layak konsumsi selalu didistribusikan lebih dahulu, menjaga kesegaran produk dan menekan limbah pangan.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Berapa lama waktu peninjauan pesanan grosir B2B?</summary>
+              <p>Tim operasional kami meninjau pengajuan B2B dalam 1x24 jam kerja dan mengirimkan rincian penawaran resmi yang dapat dipantau lewat kode pengajuan B2B.</p>
+            </details>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:0.9rem; color:var(--primary);">Kirim Pesan ke Tim Spirice</h3>
+            <form id="contactForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="contactName">Nama</label>
+                  <input class="input" id="contactName" required placeholder="Nama Anda" />
+                </div>
+                <div class="form-group">
+                  <label for="contactEmail">Email</label>
+                  <input class="input" type="email" id="contactEmail" required placeholder="email@contoh.com" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="contactSubject">Subjek</label>
+                <input class="input" id="contactSubject" required placeholder="Topik pertanyaan / masukan" />
+              </div>
+              <div class="form-group">
+                <label for="contactMessage">Pesan</label>
+                <textarea class="textarea" id="contactMessage" rows="3" required placeholder="Tulis pesan Anda di sini..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Kirim Pesan</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="font-size:1.1rem;">SPIRICE HUB</strong>
+        <p style="font-size:0.88rem; opacity:0.85; margin-top:0.35rem; max-width:44ch;">
+          Integrated Digital Food Commerce &amp; Management Platform &mdash; Smart Nutrition. Sustainable Distribution.
+        </p>
+      </div>
+      <div style="font-size:0.88rem; opacity:0.9;">
+        <div>Email: hello@spirice.id &bull; WhatsApp CS: 0811-2233-4455</div>
+        <div style="margin-top:0.35rem;">
+          <a href="./admin.html" style="text-decoration:underline;">Masuk ke Admin Dashboard &amp; Production Planning &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div class="backdrop" id="productModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:1rem;">
+        <div>
+          <span class="product-cat" id="modalProductCategory"></span>
+          <h2 id="modalProductTitle" style="color:var(--primary); margin-top:0.2rem;"></h2>
+          <p id="modalProductSku" style="font-size:0.82rem; color:var(--text-muted);"></p>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="closeProductModal" type="button">Tutup &times;</button>
+      </div>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartDrawerBackdrop">
+    <aside class="drawer" role="dialog" aria-label="Keranjang Belanja">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="color:var(--primary);">Keranjang Belanja</h3>
+        <button class="btn btn-ghost btn-sm" id="closeCartBtn" type="button">Tutup &times;</button>
+      </div>
+      <div class="drawer-body" id="cartItemsList"></div>
+      <div style="border-top:1px solid var(--border); padding-top:1rem;">
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.05rem; margin-bottom:0.85rem;">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">Rp 0</span>
+        </div>
+        <button class="btn btn-primary" id="openCheckoutBtn" style="width:100%;" type="button">Lanjut ke Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="backdrop" id="checkoutModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h2 id="checkoutTitle" style="color:var(--primary);">Checkout Pesanan</h2>
+        <button class="btn btn-ghost btn-sm" id="closeCheckoutModal" type="button">Tutup &times;</button>
+      </div>
+      <form id="checkoutForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="coName">Nama Lengkap</label>
+            <input class="input" id="coName" required placeholder="Nama penerima" />
+          </div>
+          <div class="form-group">
+            <label for="coPhone">No. WhatsApp / Telepon</label>
+            <input class="input" id="coPhone" required placeholder="0812..." />
+          </div>
+          <div class="form-group">
+            <label for="coEmail">Email (Opsional)</label>
+            <input class="input" type="email" id="coEmail" placeholder="email@kampus.ac.id" />
+          </div>
+          <div class="form-group">
+            <label for="coShipping">Metode Pengiriman</label>
+            <select class="select" id="coShipping">
+              <option value="Ambil di Hub Kampus">Ambil di Hub Kampus (Rp 0)</option>
+              <option value="Reguler">Kurir Reguler (Rp 8.000)</option>
+              <option value="Instant">Pengiriman Instant (Rp 18.000)</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="coAddress">Alamat Pengiriman / Titik Ambil</label>
+            <textarea class="textarea" id="coAddress" rows="2" required placeholder="Kos / asrama / alamat lengkap"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="coPayment">Metode Pembayaran</label>
+            <select class="select" id="coPayment">
+              <option value="QRIS">QRIS</option>
+              <option value="Transfer Bank">Transfer Bank</option>
+              <option value="COD">COD (Bayar di Tempat)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="coNotes">Catatan Pesanan</label>
+            <input class="input" id="coNotes" placeholder="Opsional" />
+          </div>
+        </div>
+        <div id="checkoutSummaryBox" class="card" style="background:var(--bg); margin:0.75rem 0 1rem;"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Konfirmasi &amp; Buat Pesanan</button>
+      </form>
+      <div id="checkoutSuccessBox" style="display:none; margin-top:1rem;"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="./js/mock-api.js"></script>
+  <script src="./js/storefront.js"></script>
+</body>
+</html>
